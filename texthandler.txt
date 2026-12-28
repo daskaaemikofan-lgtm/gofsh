@@ -1,0 +1,386 @@
+<p><!DOCTYPE html><br>
+<html lang="ru"><br>
+<head><br>
+ <meta charset="UTF-8" /><br>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" /><br>
+ <title>Для Полины</title><br>
+ <style><br>
+ * {<br>
+ box-sizing: border-box;<br>
+ }</p>
+
+<p> body {<br>
+ margin: 0;<br>
+ min-height: 100vh;<br>
+ font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;<br>
+ background: radial-gradient(circle at top, #273952 0%, #161d2b 70%);<br>
+ color: #fffaf2;<br>
+ display: flex;<br>
+ align-items: center;<br>
+ justify-content: center;<br>
+ padding: 20px;<br>
+ overflow-x: hidden;<br>
+ }</p>
+
+<p> .screen {<br>
+ display: none;<br>
+ width: 100%;<br>
+ max-width: 560px;<br>
+ animation: fadeIn 0.35s ease;<br>
+ }</p>
+
+<p> .screen.active {<br>
+ display: block;<br>
+ }</p>
+
+<p> @keyframes fadeIn {<br>
+ from {<br>
+ opacity: 0;<br>
+ transform: translateY(8px);<br>
+ }<br>
+ to {<br>
+ opacity: 1;<br>
+ transform: translateY(0);<br>
+ }<br>
+ }</p>
+
+<p> /* Закрытая открытка-письмо */<br>
+ .envelope-card {<br>
+ background: #fff8eb;<br>
+ color: #232029;<br>
+ border-radius: 22px;<br>
+ padding: 44px 28px 34px;<br>
+ text-align: center;<br>
+ cursor: pointer;<br>
+ box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);<br>
+ border: 2px solid #e6c588;<br>
+ position: relative;<br>
+ transition: transform 0.2s ease;<br>
+ }</p>
+
+<p> .envelope-card:hover {<br>
+ transform: translateY(-3px);<br>
+ }</p>
+
+<p> .envelope-flap {<br>
+ position: absolute;<br>
+ top: 0;<br>
+ left: 0;<br>
+ right: 0;<br>
+ height: 54px;<br>
+ background: #f3e2c1;<br>
+ border-bottom: 2px solid #e6c588;<br>
+ border-radius: 20px 20px 50% 50% / 20px 20px 26px 26px;<br>
+ }</p>
+
+<p> .to-line {<br>
+ margin-top: 18px;<br>
+ font-size: 1.5rem;<br>
+ font-weight: 700;<br>
+ line-height: 1.35;<br>
+ }</p>
+
+<p> .tap-hint {<br>
+ margin-top: 26px;<br>
+ font-size: 0.72rem;<br>
+ letter-spacing: 0.04em;<br>
+ color: #7c7385;<br>
+ }</p>
+
+<p> /* Открытая открытка */<br>
+ .letter-card {<br>
+ background: #fffaf0;<br>
+ color: #232029;<br>
+ border-radius: 22px;<br>
+ padding: 28px 24px;<br>
+ text-align: center;<br>
+ box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);<br>
+ border: 2px solid #e6c588;<br>
+ }</p>
+
+<p> .greeting-text {<br>
+ font-size: 1.25rem;<br>
+ font-weight: 700;<br>
+ line-height: 1.45;<br>
+ margin: 0 0 20px;<br>
+ white-space: pre-line;<br>
+ }</p>
+
+<p> .letter-photo {<br>
+ width: 100%;<br>
+ max-height: 360px;<br>
+ object-fit: contain;<br>
+ border-radius: 14px;<br>
+ background: #1b2230;<br>
+ margin-bottom: 22px;<br>
+ }</p>
+
+<p> .btn {<br>
+ background: #d9534f;<br>
+ color: #ffffff;<br>
+ border: none;<br>
+ border-radius: 999px;<br>
+ padding: 13px 24px;<br>
+ font-size: 1rem;<br>
+ font-weight: 600;<br>
+ cursor: pointer;<br>
+ box-shadow: 0 6px 18px rgba(217, 83, 79, 0.35);<br>
+ transition: transform 0.15s ease, background 0.2s ease;<br>
+ }</p>
+
+<p> .btn:hover {<br>
+ background: #c2433f;<br>
+ transform: scale(1.02);<br>
+ }</p>
+
+<p> /* Ёлка с игрушками */<br>
+ .tree-screen {<br>
+ text-align: center;<br>
+ }</p>
+
+<p> .tree-title {<br>
+ margin: 0 0 6px;<br>
+ font-size: 1.4rem;<br>
+ }</p>
+
+<p> .tree-subtitle {<br>
+ margin: 0 0 18px;<br>
+ font-size: 0.92rem;<br>
+ color: #d6e0f0;<br>
+ }</p>
+
+<p> .tree-wrapper {<br>
+ position: relative;<br>
+ width: 320px;<br>
+ height: 390px;<br>
+ margin: 0 auto 20px;<br>
+ }</p>
+
+<p> .star {<br>
+ position: absolute;<br>
+ top: 4px;<br>
+ left: 50%;<br>
+ transform: translateX(-50%);<br>
+ font-size: 2rem;<br>
+ z-index: 3;<br>
+ filter: drop-shadow(0 0 10px rgba(255, 215, 90, 0.8));<br>
+ }</p>
+
+<p> .tier {<br>
+ position: absolute;<br>
+ left: 50%;<br>
+ transform: translateX(-50%);<br>
+ width: 0;<br>
+ height: 0;<br>
+ border-style: solid;<br>
+ border-color: transparent;<br>
+ }</p>
+
+<p> .tier-1 {<br>
+ top: 34px;<br>
+ border-left: 72px solid transparent;<br>
+ border-right: 72px solid transparent;<br>
+ border-bottom: 105px solid #2e8b57;<br>
+ z-index: 2;<br>
+ }</p>
+
+<p> .tier-2 {<br>
+ top: 108px;<br>
+ border-left: 108px solid transparent;<br>
+ border-right: 108px solid transparent;<br>
+ border-bottom: 125px solid #257549;<br>
+ z-index: 1;<br>
+ }</p>
+
+<p> .tier-3 {<br>
+ top: 196px;<br>
+ border-left: 145px solid transparent;<br>
+ border-right: 145px solid transparent;<br>
+ border-bottom: 142px solid #1d5e3a;<br>
+ z-index: 0;<br>
+ }</p>
+
+<p> .trunk {<br>
+ position: absolute;<br>
+ bottom: 8px;<br>
+ left: 50%;<br>
+ transform: translateX(-50%);<br>
+ width: 44px;<br>
+ height: 46px;<br>
+ background: #6b4226;<br>
+ border-radius: 6px;<br>
+ }</p>
+
+<p> .ornament {<br>
+ position: absolute;<br>
+ width: 34px;<br>
+ height: 34px;<br>
+ border-radius: 50%;<br>
+ border: 2px solid rgba(255, 255, 255, 0.75);<br>
+ color: #ffffff;<br>
+ font-weight: 700;<br>
+ font-size: 0.85rem;<br>
+ display: flex;<br>
+ align-items: center;<br>
+ justify-content: center;<br>
+ cursor: pointer;<br>
+ z-index: 4;<br>
+ transform: translate(-50%, -50%);<br>
+ box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);<br>
+ transition: transform 0.15s ease;<br>
+ }</p>
+
+<p> .ornament:hover {<br>
+ transform: translate(-50%, -50%) scale(1.14);<br>
+ }</p>
+
+<p> .ornament.opened {<br>
+ box-shadow: 0 0 0 3px #ffd166, 0 4px 10px rgba(0, 0, 0, 0.35);<br>
+ }</p>
+
+<p> .quote-box {<br>
+ background: rgba(255, 250, 240, 0.96);<br>
+ color: #232029;<br>
+ border-radius: 18px;<br>
+ padding: 18px 20px;<br>
+ text-align: left;<br>
+ box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);<br>
+ min-height: 92px;<br>
+ }</p>
+
+<p> .quote-label {<br>
+ font-size: 0.82rem;<br>
+ font-weight: 700;<br>
+ color: #b8433e;<br>
+ margin-bottom: 6px;<br>
+ }</p>
+
+<p> .quote-text {<br>
+ margin: 0;<br>
+ font-size: 0.98rem;<br>
+ line-height: 1.5;<br>
+ white-space: pre-line;<br>
+ }<br>
+ </style><br>
+</head><br>
+<body><br>
+ <!-- 1. Закрытая открытка-письмо --><br>
+ <div class="screen active" id="closedScreen"><br>
+ <div class="envelope-card" id="openEnvelopeBtn" role="button" tabindex="0"><br>
+ <div class="envelope-flap"></div><br>
+ <div class="to-line">Адресовано Полине</div><br>
+ <div class="tap-hint">нажми</div><br>
+ </div><br>
+ </div></p>
+
+<p> <!-- 2. Открытая открытка --><br>
+ <div class="screen" id="openScreen"><br>
+ <div class="letter-card"><br>
+ <p class="greeting-text">поля, поздравляю тебя с новым годом!!! я тебя очень люблю</p><br>
+ <img<br>
+ class="letter-photo"<br>
+ src="IMG_3916.jpeg"<br>
+ alt="Картинка внутри открытки"<br>
+ /><br>
+ <button class="btn" id="toTreeBtn" type="button">Закрыть открытку и перейти к ёлке</button><br>
+ </div><br>
+ </div></p>
+
+<p> <!-- 3. Ёлка с игрушками --><br>
+ <div class="screen tree-screen" id="treeScreen"><br>
+ <h1 class="tree-title">Новогодняя ёлка</h1><br>
+ <p class="tree-subtitle">Нажимай на игрушки по очереди, чтобы открыть цитаты</p></p>
+
+<p> <div class="tree-wrapper" id="treeWrapper"><br>
+ <div class="star">⭐</div><br>
+ <div class="tier tier-1"></div><br>
+ <div class="tier tier-2"></div><br>
+ <div class="tier tier-3"></div><br>
+ <div class="trunk"></div><br>
+ </div></p>
+
+<p> <div class="quote-box"><br>
+ <div class="quote-label" id="quoteLabel">Игрушка не выбрана</div><br>
+ <p class="quote-text" id="quoteText">Нажми на любую игрушку на ёлке, чтобы прочитать сообщение.</p><br>
+ </div><br>
+ </div></p>
+
+<p> <script><br>
+ const quotes = [<br>
+ "крымский хан и представитель петербургского княжества",<br>
+ "петя прости\n\nничего я буду любить тебя даже если у тебя было 100 мужчин до меня",<br>
+ "привит полинко це я дашоджо из магiческо бiтвi",<br>
+ "мы как гофуши кф и бесто френдо",<br>
+ "Слушайте, я понимаю какой у меня типаж персонажей видимо.\n1. Подходит песня \"ред липстик\" овсянкин.\n2. Идентифицирует себя Гофуши.\n3. Похожи на меня.\n4. Умные.",<br>
+ "мдааа вот слабачки ваши ао3 не выпускают главы из-за камней в почках и колледжа а вот наша слоняра смогла выложить полностью трудности отношений с сатору годжо несмотря на тяжелую степень аутизма пока ей пытались перегрызть кабель от аппарата жизнеобеспечения фанатики с*тос*г☠💀💀",<br>
+ "Лучшая подруга шипперит гофуши. Сегодня срочно вызвали на совещание в гофуши кф. Вернулась поздно и ничего не объяснила. Сказала лишь собирать вещи и бежать в магазин за продуктами на две недели. Сейчас едем куда-то далеко за город. Не знаю что происходит, но мне кажется началось...",<br>
+ "хочу сериал наша юность арки: \nлайоши\nпоследняя глава жжк \nфд ивк в январе 2025\nсинева и конфликт с разумовской\nочередь додо\nгофуши",<br>
+ "мамо ишьюс",<br>
+ "кто нибудь обьяснит почему фаенон не колит оземпик я же дал ему косарь",<br>
+ "поiздка в пiтер поiхали пiшли в ростiкс погулялi",<br>
+ "это фаенон мидей давай продадим квартиру я хочу танцевать тик ток танцы"<br>
+ ];</p>
+
+<p> const ornamentPositions = [<br>
+ { left: "50%", top: "24%", color: "#e63946" },<br>
+ { left: "41%", top: "33%", color: "#ffb703" },<br>
+ { left: "59%", top: "33%", color: "#3a86ff" },<br>
+ { left: "34%", top: "45%", color: "#fb8500" },<br>
+ { left: "50%", top: "44%", color: "#e63946" },<br>
+ { left: "66%", top: "45%", color: "#8338ec" },<br>
+ { left: "27%", top: "59%", color: "#3a86ff" },<br>
+ { left: "42%", top: "58%", color: "#ff006e" },<br>
+ { left: "58%", top: "58%", color: "#ffb703" },<br>
+ { left: "73%", top: "59%", color: "#e63946" },<br>
+ { left: "35%", top: "71%", color: "#8338ec" },<br>
+ { left: "65%", top: "71%", color: "#fb8500" }<br>
+ ];</p>
+
+<p> const closedScreen = document.getElementById("closedScreen");<br>
+ const openScreen = document.getElementById("openScreen");<br>
+ const treeScreen = document.getElementById("treeScreen");<br>
+ const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");<br>
+ const toTreeBtn = document.getElementById("toTreeBtn");<br>
+ const treeWrapper = document.getElementById("treeWrapper");<br>
+ const quoteLabel = document.getElementById("quoteLabel");<br>
+ const quoteText = document.getElementById("quoteText");</p>
+
+<p> openEnvelopeBtn.addEventListener("click", () => {<br>
+ closedScreen.classList.remove("active");<br>
+ openScreen.classList.add("active");<br>
+ });</p>
+
+<p> openEnvelopeBtn.addEventListener("keydown", (e) => {<br>
+ if (e.key === "Enter" || e.key === " ") {<br>
+ e.preventDefault();<br>
+ openEnvelopeBtn.click();<br>
+ }<br>
+ });</p>
+
+<p> toTreeBtn.addEventListener("click", () => {<br>
+ openScreen.classList.remove("active");<br>
+ treeScreen.classList.add("active");<br>
+ });</p>
+
+<p> quotes.forEach((quote, index) => {<br>
+ const pos = ornamentPositions[index];<br>
+ const btn = document.createElement("button");<br>
+ btn.type = "button";<br>
+ btn.className = "ornament";<br>
+ btn.textContent = String(index + 1);<br>
+ btn.style.left = pos.left;<br>
+ btn.style.top = pos.top;<br>
+ btn.style.backgroundColor = pos.color;<br>
+ btn.setAttribute("aria-label", `Игрушка ${index + 1}`);</p>
+
+<p> btn.addEventListener("click", () => {<br>
+ btn.classList.add("opened");<br>
+ quoteLabel.textContent = `Цитата №${index + 1}`;<br>
+ quoteText.textContent = quote;<br>
+ });</p>
+
+<p> treeWrapper.appendChild(btn);<br>
+ });<br>
+ </script><br>
+</body><br>
+</html></p>
